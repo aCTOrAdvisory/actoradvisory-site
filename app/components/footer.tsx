@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <p>&copy; 2026 aCTOr Advisory. All rights reserved.</p>
               <a
-                href="https://www.linkedin.com/company/connectivtech"
+                href="https://www.linkedin.com/company/actoradvisory/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
