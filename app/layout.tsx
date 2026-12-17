@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geist = Geist({
@@ -34,7 +35,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={geist.variable}>
-      <body className="font-[var(--font-geist)] antialiased">{children}</body>
+      <body className="font-[var(--font-geist)] antialiased">
+        {children}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1ZD2FE6RG9"
+          strategy="afterInteractive"
+        />
+        <Script src="/analytics.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }

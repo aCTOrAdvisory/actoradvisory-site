@@ -25,6 +25,7 @@ document.querySelectorAll('.contact-form').forEach(form => {
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('Message not confirmed');
       status.textContent = 'Thanks—your message has been sent. We’ll be in touch.';
+      if (window.gtag) window.gtag('event', 'generate_lead', {form_name: 'contact', page_path: location.pathname});
       form.reset();
     } catch {
       status.textContent = 'We couldn’t confirm your message was sent. Please email dustin@actoradvisory.com or call 603-748-1647.';
@@ -58,6 +59,7 @@ document.querySelectorAll('.newsletter-form').forEach(form => {
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('Signup not confirmed');
       status.textContent = 'Thanks—your signup has been received.';
+      if (window.gtag) window.gtag('event', 'sign_up', {method: 'newsletter', page_path: location.pathname});
       form.reset();
     } catch {
       status.textContent = 'We couldn’t confirm your signup. Please email dustin@actoradvisory.com.';
